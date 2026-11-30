@@ -1,5 +1,7 @@
 # Punchly Settings
 
+This guide covers Punchly v38. Check the version number next to the app name if a control or behavior differs.
+
 Open **Settings** in the desktop navigation or under **More** on mobile. Settings are saved to the current browser profile. Use **Export settings** to copy them to another device, or **Export backup** to include attendance records.
 
 ## Appearance
