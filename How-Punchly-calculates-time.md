@@ -102,9 +102,11 @@ Future chart slots are empty. Past dates with no completed work contribute zero 
 
 ## Leave quotas and comp-off in v39
 
-Casual, sick, and earned leave use separately configured calendar-year quotas. Remaining days equal **quota minus saved leave and future reservations** of that type. Uncategorized leave is counted on its own. A blank quota displays usage without a remaining allowance.
+Casual, sick, and earned leave use calendar-year quotas. A full-day entry uses 1 day and a half-day entry uses 0.5. Saved leave and future reservations count toward the quota. Scheduled calendar holidays are excluded, including any older reservation created for one. Uncategorized leave is tracked separately. An exceeded allowance displays the excess as **over quota**.
 
-A saved, completed full shift with positive net work on a recognized holiday earns **1** comp-off day. A qualifying half shift earns **0.5**. Each saved comp-off leave date or reservation deducts **1** day. For example, one full and one half shift earn 1.5 days. After reserving one comp-off day, 0.5 remains. Dates uses the year on screen. Statistics uses the year at the end of the selected period. Balances use the effective holiday calendar and workday settings and do not carry across years.
+Comp-off is calculated from saved, completed holiday work against the **full-day target saved with the shift**. With a full-day target of 8h 20m, under 4h 10m earns zero, 4h 10m through 8h 19m earns 0.5 days, and 8h 20m or more earns 1 day. Work uses the same net minutes after lunch deductions as the timesheet.
+
+Credits carry across years. Each comp-off leave date uses 1 day, or 0.5 for half-day leave, from the oldest credit that is still valid on the leave date. The expiry setting is optional. Use 0 to keep credits until used, or enter a number of calendar days from the earning date. For example, 1 day earned in December and 0.5 days reserved in January leaves 0.5 available when the credit is still valid. Dates uses the displayed year and Statistics uses the selected period’s end year.
 
 ## Mini timer and reminders
 
