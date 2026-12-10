@@ -66,6 +66,15 @@ Open **Mini timer** in the desktop toolbar. It follows your app theme and shows 
 
 ## Data and backups
 
+### Storage usage
+
+**Storage usage** in **Settings → Data & backups** shows two figures.
+
+- **Punchly saved data** measures the encoded size of Punchly’s local browser data, including records, drafts, preferences, and the saved profile.
+- **Site storage estimate** is the browser’s estimate for the site. It can include cached offline files and data from other apps on the same origin.
+
+Downloaded files and folder backups are outside these measurements. The site estimate is unavailable in browsers that cannot report it.
+
 | Action | What it does |
 |---|---|
 | Export backup | Downloads JSON with attendance, drafts, change logs, and preferences. The timestamp records when the browser started the download. Keep backups somewhere safe. |
@@ -87,5 +96,19 @@ Punchly reminds you about backups after a week with no recent backup or reminder
 | About and help | Explains Punchly’s features, privacy, open-source license, and the app’s basic workflows. Hosted traffic totals describe the website and are separate from your attendance data. |
 | Report an issue or Request a feature | Opens an email draft for you to review and send. The optional device and browser details help diagnose the issue. |
 | Invite a friend | Shares or copies the public install link. |
+
+### Device and app usage
+
+Open **Settings → About & help** for Punchly v44’s usage readings.
+
+| Reading | What it measures |
+| --- | --- |
+| Device | The model or general device label available to the browser. |
+| Average RAM estimate | The mean of available JavaScript heap samples, taken when Punchly enters the foreground and every five seconds while visible. The browser can report heap memory shared with other tabs. |
+| Average CPU proxy | The share of foreground session time spent in this page’s main-thread tasks that run for at least 50 ms. This is a browser estimate of app activity. |
+
+The averages cover the current page session. Sampling pauses while the page is hidden, and reloading starts a new session. Unsupported readings show as unavailable. Samples stay in page memory.
+
+[Storage and device implementation notes](https://github.com/Arvind595/Punchly/blob/main/docs/HANDOFF.md#storage-and-device-diagnostics)
 
 Visit the [Punchly repository](https://github.com/Arvind595/Punchly) for the full user guide and change history.
