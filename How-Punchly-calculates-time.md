@@ -1,6 +1,6 @@
 # How Punchly calculates time
 
-The examples use the default **8h 20m** full-day target and **45-minute** lunch limit. **Always deduct** is the setting labeled **Always deduct at least the lunch limit on full days**. The sections marked **v39** apply to the v39 development checkout. Check the displayed version when comparing behavior on GitHub Pages.
+The examples use the default **8h 20m** full-day target and **45-minute** lunch limit. **Always deduct** is the setting labeled **Always deduct at least the lunch limit on full days**. This guide covers v44.
 
 [Developer and tester commands](https://github.com/Arvind595/Punchly/wiki/Developer-and-tester-commands) · [Settings reference](https://github.com/Arvind595/Punchly/wiki/Settings) · [Shift calculator source](https://github.com/Arvind595/Punchly/blob/main/js/shift.js)
 
@@ -63,13 +63,17 @@ Start at **09:00** with an **8h 20m** net target and a **45m** lunch setting. As
 
 For the first row, the clock span is 545 minutes. Lunch out and return first remove 30 minutes. The minimum then removes the remaining 15 minutes, leaving 500 minutes. A half day starting at 09:00 meets its 4h 10m target at 13:10. For a cross-midnight example, **22:00 → 06:00** with a recorded **00:30–01:00** break gives **7h 15m** net with the 45-minute minimum and **7h 30m** with the minimum disabled.
 
+## Undo a punch
+
+After a guided punch or a **Now** action, select **Undo** within 12 seconds to restore the previous draft and saved shift. Undoing a checkout reopens the shift if it was open before. Switching tabs inside Punchly or checking for updates keeps the original deadline. A newer punch replaces the previous action. If another edit has changed the shift, review it in **Today**.
+
 ## How results are saved and shown
 
 - **Today and Punch** use the same shift calculator. Drafts preserve entered punches between visits. A completed record stores its target, total, overtime, lunch duration, lunch deduction, and available lunch policy fields. Changing a default affects new and unfinished shifts. Completed records use the saved totals and policy. For older completed records without a minimum-lunch flag, the app uses the original actual-lunch rule.
 - **Week** covers Monday through today on the device’s local calendar. It sums the entries' available work minutes, including valid work on open shifts and drafts. A shift that ends after midnight remains in its start-date week.
 - **History** includes archived weekly reports and daily records, with search and attendance filters. Archived weekly reports keep their original totals. Their stored totals are not added again to Statistics.
 - **Reports** can use **History search and filters** or their own period. A period export includes applicable saved entries, drafts, and derived named holidays. Timesheet formats use record totals and the selected change-log option. A PNG work chart uses completed shifts for the chosen export scope. Full JSON backups retain the audit log.
-- **Import** validates structure and duplicate dates before writing. It recalculates completed daily records from their punches and saved policy. Open records and legacy weekly reports keep their recorded values. Merge preserves an existing record when its date already exists. Replace uses a temporary recovery copy and verifies the result after writing.
+- **Import** validates structure and duplicate dates before writing. It recalculates completed daily records from their punches and saved policy. Open records and legacy weekly reports keep their recorded values. Merge protects dates with a local daily record or draft, even when the incoming checkout is newer. The preview counts these conflicts before you choose. Weekly archives use their record IDs. Replace uses a temporary recovery copy and verifies the result after writing.
 
 [Storage and import source](https://github.com/Arvind595/Punchly/blob/main/js/storage.js) · [Report source](https://github.com/Arvind595/Punchly/blob/main/js/export.js)
 
@@ -100,9 +104,9 @@ For example, one 500-minute shift meets a 500-minute target, a 250-minute half d
 
 Future chart slots are empty. Past dates with no completed work contribute zero to totals. On daily charts, the seven-day trend averages completed shifts in the seven calendar days ending at each point. The chart can use completed shifts from before the selected start to seed that trend. Comparison values are **current minus previous**. Target-achievement changes are shown in percentage points, so 75% versus 60% is **+15 pp**. [Statistics source](https://github.com/Arvind595/Punchly/blob/main/js/statistics.js)
 
-## Leave quotas and comp-off in v39
+## Leave quotas and comp-off
 
-Casual, sick, and earned leave use calendar-year quotas. A full-day entry uses 1 day and a half-day entry uses 0.5. Saved leave and future reservations count toward the quota. Scheduled calendar holidays are excluded, including any older reservation created for one. Uncategorized leave is tracked separately. An exceeded allowance displays the excess as **over quota**.
+Casual and sick leave start a new year at six days each. Unused earned leave carries forward, and previous years’ quotas and records remain available. You can update earned leave in quarter-day increments. A full-day entry uses 1 day and a half-day entry uses 0.5. Saved leave and future reservations count toward the quota. Scheduled calendar holidays are excluded, including any older reservation created for one. Uncategorized leave is tracked separately. An exceeded allowance displays the excess as **over quota**.
 
 Comp-off is calculated from saved, completed holiday work against the **full-day target saved with the shift**. With a full-day target of 8h 20m, under 4h 10m earns zero, 4h 10m through 8h 19m earns 0.5 days, and 8h 20m or more earns 1 day. Work uses the same net minutes after lunch deductions as the timesheet.
 

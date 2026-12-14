@@ -1,19 +1,23 @@
 # Punchly Settings
 
-This guide covers Punchly v38. Check the version number next to the app name if a control or behavior differs.
+This guide covers Punchly v44. Check the version number next to the app name if a control or behavior differs.
 
 Open **Settings** in the desktop navigation or under **More** on mobile. Settings are saved to the current browser profile. Use **Export settings** to copy them to another device, or **Export backup** to include attendance records.
+
+## First launch
+
+On a new profile or after a successful reset, Punchly opens the welcome screen. Annual leave defaults stay in memory until you finish or skip setup. Skipping saves the defaults or imported preferences. Existing profiles keep their settings.
 
 ## Appearance
 
 | Setting | What it controls |
 |---|---|
-| App theme | **Match device** follows the operating system’s light and dark preference. The light themes are Periwinkle, Ocean, Mint, Peach, Berry, Marigold, Champagne, and Lavender. The dark themes are Midnight, Lagoon, Ember, Graphite, AMOLED Black, and Forest. The default is Periwinkle. |
-| Font | Choose System, Manrope, Inter, Arial, Verdana, Tahoma, Trebuchet MS, Georgia, Courier New, Playpen Sans, Nunito, or Comic Neue. Punchly defaults to Manrope. Bundled fonts work offline, and system font choices use the fonts available on your device. |
+| App theme | **Match device** follows the operating system’s light and dark preference. The light themes are Periwinkle, Ocean, Mint, Peach, Berry, Marigold, Champagne, and Lavender. The dark themes are Midnight, Lagoon, Ember, Graphite, and Forest. The AMOLED group includes Lavender, Blue, Teal, Rose, Amber, and Silver. The default is Periwinkle. |
+| Font | Choose System, Manrope, Arial, Trebuchet MS, Georgia, Courier New, Times New Roman, Calibri, Playpen Sans, Nunito, Comic Neue, Itim, Mali, Delius, Handlee, Fredoka, or Sora. Punchly defaults to Manrope. Bundled fonts work offline, and system font choices use the fonts available on your device. |
 | Compact mode | On by default. Reduces secondary detail around Punch and Today, and shows only the attendance legend colors used in the selected month. Turn it off to see the full legend and expanded detail. Use **Show shift details** in Today to expand the editor while keeping Compact mode on. |
 | Mobile haptics | On by default. Uses short vibrations for presses on supported touch devices. Browser and device settings control vibration availability. |
-| In-app audio | On by default. Plays cues for actions such as punching, saving, and errors. Browsers generally require a tap or key press before allowing audio. Device alerts use separate permission. |
-| Sound volume | Adjusts app audio from 0% to 100%. The default is 70%. |
+| Sound effects | On by default. Plays cues for actions such as punching, saving, and errors. Browsers generally require a tap or key press before allowing audio. Device alerts use separate permission. |
+| SFX volume | Adjusts app audio from 0% to 100%. The default is 70%. |
 | Typing sounds | Off by default. Adds a typing cue when in-app audio is enabled. |
 | Motion | Follows your device’s reduced-motion setting automatically. |
 
@@ -77,12 +81,24 @@ Downloaded files and folder backups are outside these measurements. The site est
 
 | Action | What it does |
 |---|---|
-| Export backup | Downloads JSON with attendance, drafts, change logs, and preferences. The timestamp records when the browser started the download. Keep backups somewhere safe. |
+| Export backup | Creates a compact JSON file with attendance, drafts, change logs and preferences. Choose optional password protection and keep the password for restore. The timestamp records file handoff. Verify the file was saved. |
 | Export settings | Downloads preferences and profile details without the attendance history. |
-| Import backup | Reads a Punchly JSON file. **Merge** preserves existing daily dates and adds missing records. **Replace** restores the records and preferences from the file. A settings-only import applies preferences while keeping records. |
+| Import backup | Reads a Punchly JSON file. **Merge** keeps your local shift or draft on overlapping dates. Review the preview before importing. A saved shift from the file cannot overwrite an active local draft. **Replace** restores the records and preferences from the file. A settings-only import applies preferences while keeping records. |
 | Download recovery data | Available when Punchly detects storage problems or a pending restore. It downloads the original saved data for recovery. |
 | Restore recovery copy | Restores the temporary pre-import copy when available. Use it to recover from an interrupted restore. |
-| Reset Punchly | Clears local records, drafts, profile, and preferences. Punchly offers a backup and requires typing `CONFIRM` followed by a final confirmation. |
+| Reset Punchly | Clears local records, drafts, profile, and preferences. Includes any pending recovery copy. Review the steps below first. |
+
+### Backup size and conflicts
+
+Manual and weekly folder backups share a **10 MiB** limit on the compact JSON before encryption. An encrypted file can be larger on disk. Punchly stops oversized exports before delivery and keeps the previous backup timestamp. Keep your existing backup, save reports for reference, and try a smaller profile photo before retrying.
+
+For example, if you punched in at **10:30 AM** and a backup has a **9 AM–6 PM** shift for that date, **Merge** keeps 10:30 AM. Exporting and restoring the merged data keeps that punch. Choose **Replace** only when you want the file to replace local data.
+
+### Before resetting
+
+1. In **Data & backups**, choose **Reset Punchly**. Save a backup first. If a previous restore was interrupted, choose **Download recovery copy** to preserve the pending snapshot. Keep this file private.
+2. Type `CONFIRM` and review the final Yes or No prompt. Choose **No** to keep your records.
+3. After **Yes**, Punchly checks that the configured backup folder is disconnected before clearing local data. A failed disconnect stops the reset. A successful reset removes the pending recovery copy and returns to setup. Files already saved in your folder remain on disk.
 
 Punchly reminds you about backups after a week with no recent backup or reminder. Clearing browser storage or switching profiles can make local records unavailable. Attendance is stored on the device and does not sync automatically.
 
@@ -91,8 +107,9 @@ Punchly reminds you about backups after a week with no recent backup or reminder
 | Setting or action | What it does |
 |---|---|
 | Install Punchly | Opens the browser's install prompt when available, or explains where to find the install command. The hosted app supports offline caching after a successful online visit. |
-| Desktop shortcuts | Alt+1 records morning in, Alt+2 lunch out, Alt+3 lunch return, and Alt+4 evening out. Punchly offers Undo immediately after a punch. |
-| What’s New | Shows recent releases. After a version change, the release dialog shows the new and previous release notes and offers **Continue to app** or **Read more on GitHub**. |
+| Desktop shortcuts | Alt+1 records morning in, Alt+2 lunch out, Alt+3 lunch return, and Alt+4 evening out. Use **Undo** within 12 seconds. Switching app tabs or checking for updates keeps the original deadline. |
+| What’s New | Shows the five latest releases. After a version increase, the release dialog shows the version transition and current highlights. |
+| Update ready | Choose **Reload** when convenient. A new build can keep the same version number. Same-version updates skip the release popup. If the offline update is still preparing, retry shortly. |
 | About and help | Explains Punchly’s features, privacy, open-source license, and the app’s basic workflows. Hosted traffic totals describe the website and are separate from your attendance data. |
 | Report an issue or Request a feature | Opens an email draft for you to review and send. The optional device and browser details help diagnose the issue. |
 | Invite a friend | Shares or copies the public install link. |
